@@ -108,8 +108,21 @@ REMOVED_LONG = {
 
 #: term -> the keys 0.4.1 added to a curated term, after its `class`.
 ADDED_0_4_1 = {"BR Partners": {"match": "exact"}}
+#: 0.4.3: the terms the fuzzy source reached from ordinary words.
+EXACT_0_4_3 = ("Ártica", "Guepardo", "tag along", "Nubank", "market share")
 #: The curated terms added since.
-ADDED = {"EBIT"}  # 0.4.2
+ADDED = {"EBIT", "EV/EBITDA"}  # 0.4.2, 0.4.3
+#: term -> the variants 0.4.3 added, after those it had.
+VARIANTS_0_4_3 = {
+    "Klabin": ["calabin"],
+    "EBITDA": ["ebista", "bitdida", "Ebítla", "ebídida", "ebídita"],
+    "debêntures": ["debentores"],
+    "dividendo": ["dividendas"],
+    "valuation": ["valoeixo"],
+    "Warren Buffett": ["Warren Buffet", "Warnbuft", "Warn Buff"],
+    "Guepardo": ["Gepard"],
+    "commodities": ["comodities"],
+}
 #: The curated terms 0.4.1 took out: tied to channels, not to the market.
 REMOVED_0_4_1 = {"Geração Dividendos", "Adeus INSS", "Leo", "Adapta Valuer"}
 
@@ -123,7 +136,9 @@ def test_the_curated_part_is_0_3_9_but_the_long_aliases():
         if removed:
             aliases = [a for a in term["aliases"] if a not in removed]
             term = {k: v for k, v in term.items() if k != "aliases"} | ({"aliases": aliases} if aliases else {})
-        added = ADDED_0_4_1.get(term["term"])
+        if term["term"] in VARIANTS_0_4_3:
+            term = term | {"variants": term["variants"] + VARIANTS_0_4_3[term["term"]]}
+        added = {"match": "exact"} if term["term"] in EXACT_0_4_3 else ADDED_0_4_1.get(term["term"])
         if added:
             keys = list(term)
             at = keys.index("class") + 1
