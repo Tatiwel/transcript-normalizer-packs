@@ -48,7 +48,8 @@
 # `web ebit` (fixture0001 17:45) e `web eit` (outro video, conferido pelos valores
 # que o locutor diz, contra o release da companhia). Tirar a variante, ou condiciona-la a nao haver EBIT por perto, perde o acerto de 17:45.
 # 0.4.3 acrescenta 14 variantes vistas em revisoes de videos reais. Nas quatro fixtures nenhuma
-# aparece; o criterio foi nao passar a puxar, por fuzzy, nenhuma palavra comum (70 mil do portugues).
+# aparece; o criterio foi nao passar a corrigir, por fuzzy, nenhuma palavra comum (70 mil do portugues).
+# `medida` e `medidas` ganham marca baixa de EBITDA (3 em fixture0002), que nao corrige nem pergunta.
 # Ficam de fora as que puxam: `preeto` (prefeito), `dementores` (mentores), `ebígida` (exigida) e
 # `Clabinha` (clarinha, cabina; e parece ser apelido dito pelo locutor, nao erro da legenda).
 # Poe `match: exact` (D-090) em Ártica, Guepardo, tag along, Nubank e market share, que o fuzzy
