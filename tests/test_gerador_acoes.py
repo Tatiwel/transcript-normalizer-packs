@@ -108,6 +108,8 @@ REMOVED_LONG = {
 
 #: term -> the keys 0.4.1 added to a curated term, after its `class`.
 ADDED_0_4_1 = {"BR Partners": {"match": "exact"}}
+#: The curated terms added since.
+ADDED = {"EBIT"}  # 0.4.2
 #: The curated terms 0.4.1 took out: tied to channels, not to the market.
 REMOVED_0_4_1 = {"Geração Dividendos", "Adeus INSS", "Leo", "Adapta Valuer"}
 
@@ -127,7 +129,7 @@ def test_the_curated_part_is_0_3_9_but_the_long_aliases():
             at = keys.index("class") + 1
             term = {k: term[k] for k in keys[:at]} | added | {k: term[k] for k in keys[at:]}
         expected.append(term)
-    assert curated_terms(PACK_FILE) == expected
+    assert [t for t in curated_terms(PACK_FILE) if t["term"] not in ADDED] == expected
 
 
 def test_a_curated_company_is_not_generated():

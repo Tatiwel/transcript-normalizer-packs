@@ -3,12 +3,12 @@
   "packs": [
     {
       "name": "financas-ptbr",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "min_engine": "0.8.0",
       "language": "pt-BR",
       "description": "Brazilian stock-market videos: listed companies, tickers, indicators, valuation concepts",
       "path": "financas-ptbr/pack.yaml",
-      "sha256": "0c5bcdb14977865daf0febe3f1fbced742372851df3dee5b49b345644a767de6"
+      "sha256": "b8580157ad7504b3b4f1cdf9730e695f08454a8515758623cb65d3ce215c6976"
     },
     {
       "name": "financas-ptbr",
