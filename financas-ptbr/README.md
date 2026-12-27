@@ -1,11 +1,11 @@
 # financas-ptbr
 
-Brazilian Portuguese videos about the stock market: listed companies and their tickers, financial indicators, valuation concepts, the people and organizations of the field. Version 0.4.2, 349 terms: 67 curated by hand and 282 listed companies generated from `fontes/acoes.csv`. It needs transcript-normalizer 0.8.0 or later (`min_engine`), for `match: exact` (D-090). Engines 0.7.x get 0.3.9, kept in `0.3.9/pack.yaml`; older ones get 0.3.7, kept in `0.3.7/pack.yaml`.
+Brazilian Portuguese videos about the stock market: listed companies and their tickers, financial indicators, valuation concepts, the people and organizations of the field. Version 0.4.3, 350 terms: 68 curated by hand and 282 listed companies generated from `fontes/acoes.csv`. It needs transcript-normalizer 0.8.0 or later (`min_engine`), for `match: exact` (D-090). Engines 0.7.x get 0.3.9, kept in `0.3.9/pack.yaml`; older ones get 0.3.7, kept in `0.3.7/pack.yaml`.
 
 | class | terms | examples |
 |---|---|---|
 | companhia | 299 | CEMIG, CPFL, Taesa, BR Partners; generated: Petrobras, Vale, Axia Energia |
-| indicador | 23 | EBITDA, EBIT, dividend yield, preço teto, TIR |
+| indicador | 24 | EBITDA, EBIT, EV/EBITDA, dividend yield, preço teto, TIR |
 | conceito | 12 | valuation, buy and hold, free float |
 | pessoa | 5 | Warren Buffett, Décio Bazin |
 | organizacao | 3 | ANEEL, Guepardo |
@@ -31,14 +31,20 @@ Each generated term is one company (`class: companhia`), named as the CSV's `nom
 
 ## How it measures
 
-The table is 0.4.2's, measured with engine 0.8.9; 0.4.1 gives the same with engines 0.8.1 and 0.8.9. Packs 0.3.9 and 0.4.0 give the same counts, column by column: video 1 123 hits and 44 misses, video 3 44 and 1, video 4 105, 14 and 4 false positives, the rest as in the table; the generated companies add recognitions of names spelled out, which leave the text as it was. Against each video's gold file, with engine 0.7.0 for 0.3.9 and engine 0.8.0 (tag v0.8.0) for 0.4.0, which loads it with every check on, `min_engine` included. The ruler is the engine's `evaluate_fixture(fixture, pack)`, with the pack loaded with an empty learned layer (`load_pack(path, learned=Learned())`), so nothing a user taught the tool counts; only what reaches `normalized.txt` is scored (D-048), and pack fit (D-054) is not applied:
+The table is 0.4.3's, measured with engine 0.8.9. 0.4.2 and 0.4.1 give the same, but for video 4's false positives, 3. Packs 0.3.9 and 0.4.0 give the same counts, column by column: video 1 123 hits and 44 misses, video 3 44 and 1, video 4 105, 14 and 4 false positives, the rest as in the table; the generated companies add recognitions of names spelled out, which leave the text as it was. Against each video's gold file, with engine 0.7.0 for 0.3.9 and engine 0.8.0 (tag v0.8.0) for 0.4.0, which loads it with every check on, `min_engine` included. The ruler is the engine's `evaluate_fixture(fixture, pack)`, with the pack loaded with an empty learned layer (`load_pack(path, learned=Learned())`), so nothing a user taught the tool counts; only what reaches `normalized.txt` is scored (D-048), and pack fit (D-054) is not applied:
 
 | video | rows in scope | hits | misses | false positives | aliases recognized | aliases wrongly substituted |
 |---|---|---|---|---|---|---|
 | video 1 | 167 | 119 | 48 | 12 | 8 | 0 |
 | video 2 | 222 | 168 | 54 | 3 | 37 | 0 |
 | video 3 | 45 | 40 | 5 | 2 | 15 | 0 |
-| video 4 | 119 | 101 | 18 | 3 | 38 | 0 |
+| video 4 | 119 | 101 | 18 | 2 | 38 | 0 |
+
+0.4.3 takes in what the reviews of issue #7 taught. None of its forms is in the four videos, so the gold files cannot tell a good one from a bad one. What can is what else a form reaches, since every variant is also compared by similarity: each was tried against the 70,000 most frequent Portuguese words of five letters or more (from the `wordfreq` list, each word alone on its line). The 14 variants added reach no ordinary word the pack did not reach already. Left out: `preeto` (it reaches `prefeito`), `dementores` (`mentores`), `ebígida` (`exigida`) and `Clabinha` (`clarinha`, `cabina`; and it looks like a nickname the speaker does say, not a caption error). They are still guessed and asked about, as before.
+
+Five terms now match only as listed (`match: exact`, D-090), because the fuzzy source reached them from ordinary words: Ártica (`África`), Guepardo (`guardo`), tag along (`tá longe`), Nubank (`no rank`) and market share (`market`). No hit is lost and video 4 has one false positive fewer (26:21, `tá longe`). Of those 70,000 words, the pack corrected 53 and now corrects 31. The cost is that a new garble of these five is no longer guessed.
+
+EV/EBITDA, another indicator, is a term found only by equality, with the variant `EV Bitda`. EBITDA alone, or a garble of it, never becomes EV/EBITDA; `tests/test_financas_ptbr_0_4_3.py` holds that.
 
 0.4.2 adds EBIT, another indicator than EBITDA, which the pack did not have: written, it is recognized and left as it is. In the four videos that is nine recognitions (video 1 at 8:07, 14:25, 19:47 and 19:54; video 2 at 17:40, 20:41, 20:51, 23:16 and 23:23), none scored, and no hit, miss or false positive moves. It is found only by equality, too short for a fuzzy match, and a recognition never changes the text, so out of the domain it can change nothing.
 

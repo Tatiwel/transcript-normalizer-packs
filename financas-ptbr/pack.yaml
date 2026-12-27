@@ -47,8 +47,16 @@
 # `web ebit` fica em EBITDA. Os casos conferidos sao todos EBITDA: `web ebita` (fixture0001 9:35),
 # `web ebit` (fixture0001 17:45) e `web eit` (outro video, conferido pelos valores
 # que o locutor diz, contra o release da companhia). Tirar a variante, ou condiciona-la a nao haver EBIT por perto, perde o acerto de 17:45.
+# 0.4.3 acrescenta 14 variantes vistas em revisoes de videos reais. Nas quatro fixtures nenhuma
+# aparece; o criterio foi nao passar a puxar, por fuzzy, nenhuma palavra comum (70 mil do portugues).
+# Ficam de fora as que puxam: `preeto` (prefeito), `dementores` (mentores), `ebígida` (exigida) e
+# `Clabinha` (clarinha, cabina; e parece ser apelido dito pelo locutor, nao erro da legenda).
+# Poe `match: exact` (D-090) em Ártica, Guepardo, tag along, Nubank e market share, que o fuzzy
+# trocava por palavra comum: `África`, `guardo`, `tá longe`, `no rank`, `market`. Nenhum acerto perdido
+# e um falso positivo a menos (fixture0003 26:21). Custo: garrancho novo desses termos nao e proposto.
+# Acrescenta EV/EBITDA, outro indicador, so por igualdade: EBITDA sozinho nunca vira EV/EBITDA.
 language: pt-BR
-version: 0.4.2
+version: 0.4.3
 min_engine: "0.8.0"
 classes: [companhia, indicador, conceito, unidade, pessoa, organizacao, ferramenta, sigla]
 phonetic_classes: [companhia, pessoa]
@@ -71,7 +79,7 @@ terms:
     variants: [Taía]
   - term: Klabin
     class: companhia
-    variants: [Clabin]
+    variants: [Clabin, calabin]
   - term: Sabesp
     class: companhia
     variants: [Sabespe]
@@ -83,14 +91,20 @@ terms:
     variants: [Gas MIG]
   - term: Nubank
     class: companhia
+    match: exact
     variants: [no bank]
   - term: Ártica
     class: organizacao
+    match: exact
   - term: EBIT
     class: indicador
+  - term: EV/EBITDA
+    class: indicador
+    match: exact
+    variants: [EV Bitda]
   - term: EBITDA
     class: indicador
-    variants: [Ebítida, Ebíta, web ebita, web ebit, ebígita, Ebida, bitera, beita, beit, evitida]
+    variants: [Ebítida, Ebíta, web ebita, web ebit, ebígita, Ebida, bitera, beita, beit, evitida, ebista, bitdida, Ebítla, ebídida, ebídita]
     collocations: [dívida líquida sobre EBITDA, margem EBITDA]
   - term: OPEX
     class: indicador
@@ -111,23 +125,23 @@ terms:
     aliases: [receita anual permitida]
   - term: debêntures
     class: conceito
-    variants: [debentories, debentor, deementories]
+    variants: [debentories, debentor, deementories, debentores]
   - term: dividendo
     class: indicador
-    variants: [dividenda]
+    variants: [dividenda, dividendas]
   - term: preço teto
     class: indicador
     aliases: [preços teto, preços tetos]
     variants: [preço delet, presteto, pr teto, preçeto]
   - term: valuation
     class: conceito
-    variants: [valation, valoristo, valueixationo, valueixo, valche]
+    variants: [valation, valoristo, valueixationo, valueixo, valche, valoeixo]
   - term: buy and hold
     class: conceito
     variants: [BU hold]
   - term: Warren Buffett
     class: pessoa
-    variants: [Warnbuff, Warn Buffet]
+    variants: [Warnbuff, Warn Buffet, Warren Buffet, Warnbuft, Warn Buff]
   - term: Markowitz
     class: pessoa
     variants: [Markovitz, Marcovit, Markovit]
@@ -152,6 +166,7 @@ terms:
     variants: [freeoat]
   - term: market share
     class: conceito
+    match: exact
     variants: [marketha]
   - term: market cap
     class: indicador
@@ -189,9 +204,11 @@ terms:
     class: indicador
   - term: Guepardo
     class: organizacao
-    variants: [Gepardo]
+    match: exact
+    variants: [Gepardo, Gepard]
   - term: tag along
     class: conceito
+    match: exact
     variants: [tagon, tagona, tegong]
   - term: Selic
     class: indicador
@@ -251,7 +268,7 @@ terms:
   - term: commodities
     class: conceito
     aliases: [commodity]
-    variants: [commodit]
+    variants: [commodit, comodities]
   - term: payout
     class: indicador
   - term: LPA
